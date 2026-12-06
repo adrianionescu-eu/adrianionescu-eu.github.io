@@ -1,0 +1,27 @@
+short_name: romania-territorial-reform
+title_en: "Territorial-administrative reform in Romania: functional analysis to prepare reform scenarios"
+title_ro: "Reforma administrativ-teritorială în România: analiza funcțională pentru pregătirea scenariilor"
+country_en: Romania
+country_ro: România
+year: "2026"
+status: in-progress
+order: 2
+thumbnail: /romania-reforma/img/fragmentare.jpg
+page_link: romania-reforma/index.html
+summary_en: "Groundwork for territorial-administrative reform scenarios. The first stage diagnoses Romania's 3,181 local governments:\
+  \ demographic fragmentation, candidate local centres and fiscal capacity. Grouping scenarios follow. In Romanian."
+summary_ro: "Baza pentru scenariile de reformă administrativ-teritorială. Prima etapă diagnostichează cele 3.181 de UAT: fragmentarea\
+  \ demografică, centrele locale candidate și capacitatea fiscală. Scenariile de grupare urmează."
+parts:
+- label_en: Fragmentation by population
+  label_ro: Fragmentarea după populație
+  link: romania-reforma/harta-fragmentare.html
+- label_en: Candidate local centres
+  label_ro: Centre locale candidate
+  link: romania-reforma/harta-centre-locale.html
+- label_en: Fiscal capacity, 2024
+  label_ro: Capacitatea fiscală, 2024
+  link: romania-reforma/harta-capacitate-fiscala.html
+- label_en: Open data
+  label_ro: Date deschise
+  link: romania-reforma/index.html#date

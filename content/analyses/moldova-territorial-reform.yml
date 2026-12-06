@@ -1,0 +1,34 @@
+short_name: moldova-territorial-reform
+title_en: "Territorial-administrative reform: analysis and scenarios for restructuring and funding first- and second-tier\
+  \ local governments"
+title_ro: "Reforma administrativ-teritorială: analiză și scenarii pentru restructurarea și finanțarea administrației publice\
+  \ locale de nivelul I și II"
+country_en: Republic of Moldova
+country_ro: Republica Moldova
+year: "2026"
+status: published
+order: 1
+thumbnail: /assets/img/moldova-891-225.svg
+page_link: apl-reforma/index.html
+summary_en: Options to restructure a fragmented territorial architecture, analyzed against population, fiscal capacity and
+  functional economic areas. Full text in Romanian; English summary in preparation.
+summary_ro: Opțiuni de restructurare a unei arhitecturi teritoriale fragmentate, analizate în raport cu populația, capacitatea
+  fiscală și zonele economice funcționale.
+parts:
+- label_en: Analytical note and final proposal
+  label_ro: Nota analitică și propunerea finală
+  link: apl-reforma/index.html
+- label_en: Interactive map
+  label_ro: Hartă interactivă
+  link: apl-reforma/harta.html
+- label_en: Online register of units
+  label_ro: Registrul online al unităților
+  link: apl-reforma/registru.html
+- label_en: Local public finance simulator (in preparation)
+  label_ro: Simulator pentru finanțele publice locale (în pregătire)
+- label_en: Study on functional regions
+  label_ro: Studiu privind regiunile funcționale
+  link: apl-reforma/regiuni.html
+- label_en: "Open data: Excel, GeoJSON, QGIS"
+  label_ro: "Date deschise: Excel, GeoJSON, QGIS"
+  link: apl-reforma/index.html#fisiere

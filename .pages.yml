@@ -1,0 +1,363 @@
+# Pages CMS configuration for adrianionescu.eu
+# Edit content at https://app.pagescms.org — every save commits to GitHub,
+# and the "Build and deploy" workflow republishes the site within about a minute.
+
+media:
+- name: uploads
+  label: Uploads
+  input: uploads
+  output: /uploads
+  rename: safe
+content:
+- name: analyses
+  label: Analyses
+  type: collection
+  path: content/analyses
+  format: yaml
+  filename: '{fields.short_name}.yml'
+  view:
+    primary: title_en
+    fields:
+    - title_en
+    - country_en
+    - status
+    - order
+  fields:
+  - name: short_name
+    label: Short name (web address)
+    type: string
+    required: true
+    description: Lowercase words joined by hyphens, e.g. uzbekistan-decentralization. Becomes adrianionescu.eu/analysis/<short-name>/. Do not
+      change it after publishing.
+  - name: status
+    label: Status
+    type: select
+    default: published
+    options:
+      values:
+      - value: published
+        label: Published
+      - value: in-progress
+        label: Work in progress (shown with a badge)
+      - value: in-preparation
+        label: In preparation (title only, no page)
+  - name: order
+    label: Position on the Analysis page
+    type: number
+    default: 50
+    description: Lower numbers appear first.
+  - name: title_en
+    label: Title (English)
+    type: string
+    required: true
+  - name: title_ro
+    label: Title (Romanian)
+    type: string
+  - name: country_en
+    label: Country (English)
+    type: string
+  - name: country_ro
+    label: Country (Romanian)
+    type: string
+  - name: year
+    label: Year
+    type: string
+  - name: summary_en
+    label: Short description (English)
+    type: text
+    description: Two or three sentences, shown on the Analysis page.
+  - name: summary_ro
+    label: Short description (Romanian)
+    type: text
+  - name: thumbnail
+    label: Thumbnail image
+    type: image
+    description: A map, chart or cover page. Landscape works best.
+  - name: body_en
+    label: Page text (English)
+    type: text
+    description: Shown on the generated page. Leave a blank line between paragraphs. Not used when a custom page is set below.
+  - name: body_ro
+    label: Page text (Romanian)
+    type: text
+  - name: files
+    label: Downloads
+    type: object
+    list:
+      collapsible: true
+    description: PDFs, spreadsheets, data files.
+    fields:
+    - name: label_en
+      label: Label (English)
+      type: string
+    - name: label_ro
+      label: Label (Romanian)
+      type: string
+    - name: file
+      label: File
+      type: file
+  - name: parts
+    label: Contents list
+    type: object
+    list:
+      collapsible: true
+    description: Items listed under the entry. Give a link or a file; leave both empty to show the item as inactive (e.g. "in preparation").
+    fields:
+    - name: label_en
+      label: Label (English)
+      type: string
+    - name: label_ro
+      label: Label (Romanian)
+      type: string
+    - name: link
+      label: Link (page on this site, e.g. apl-reforma/harta.html, or a full web address)
+      type: string
+    - name: file
+      label: Or an uploaded file
+      type: file
+  - name: page_link
+    label: Custom page (advanced)
+    type: string
+    description: Only for hand-built dossiers such as apl-reforma/index.html. Leave empty to use the standard generated page.
+- name: home
+  label: Home page
+  type: file
+  path: content/home.yml
+  format: yaml
+  fields:
+  - name: email
+    label: Contact email
+    type: string
+  - name: linkedin
+    label: LinkedIn address
+    type: string
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: role
+      label: Role line
+      type: string
+    - name: summary
+      label: Summary paragraph
+      type: text
+    - name: areas
+      label: Advisory areas
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: One-line description
+        type: text
+    - name: formats
+      label: Engagement formats line
+      type: string
+    - name: featured
+      label: Featured analysis (next to the map)
+      type: object
+      fields:
+      - name: count1
+        label: First figure, e.g. 891 to 275
+        type: string
+      - name: count1_label
+        label: First figure caption
+        type: string
+      - name: count2
+        label: Second figure, e.g. 32 to 3
+        type: string
+      - name: count2_label
+        label: Second figure caption
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: legend_current
+        label: Map legend
+        thin lines: null
+        type: string
+      - name: legend_proposed
+        label: Map legend
+        bold lines: null
+        type: string
+      - name: items
+        label: Bullet list
+        type: string
+        list: true
+      - name: button
+        label: Button text
+        type: string
+      - name: note
+        label: Note under the button
+        type: string
+      - name: all_link
+        label: Link text to all analyses
+        type: string
+    - name: track_record_title
+      label: Track record heading
+      type: string
+    - name: track_record_intro
+      label: Track record intro line
+      type: string
+    - name: track_record
+      label: Track record rows
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: years
+        label: Years
+        type: string
+      - name: role
+        label: Role
+        type: string
+      - name: organization
+        label: Organization
+        type: string
+      - name: focus
+        label: Focus
+        type: text
+    - name: side
+      label: Side column (boards, education, languages, publications)
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: items
+        label: Lines (put *asterisks* around titles to show them in italics)
+        type: string
+        list: true
+    - name: about
+      label: About paragraphs
+      type: text
+      list: true
+    - name: contact_intro
+      label: Contact intro
+      type: string
+    - name: location
+      label: Location line
+      type: string
+  - name: ro
+    label: Romanian
+    type: object
+    fields:
+    - name: role
+      label: Role line
+      type: string
+    - name: summary
+      label: Summary paragraph
+      type: text
+    - name: areas
+      label: Advisory areas
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: One-line description
+        type: text
+    - name: formats
+      label: Engagement formats line
+      type: string
+    - name: featured
+      label: Featured analysis (next to the map)
+      type: object
+      fields:
+      - name: count1
+        label: First figure, e.g. 891 to 275
+        type: string
+      - name: count1_label
+        label: First figure caption
+        type: string
+      - name: count2
+        label: Second figure, e.g. 32 to 3
+        type: string
+      - name: count2_label
+        label: Second figure caption
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: legend_current
+        label: Map legend
+        thin lines: null
+        type: string
+      - name: legend_proposed
+        label: Map legend
+        bold lines: null
+        type: string
+      - name: items
+        label: Bullet list
+        type: string
+        list: true
+      - name: button
+        label: Button text
+        type: string
+      - name: note
+        label: Note under the button
+        type: string
+      - name: all_link
+        label: Link text to all analyses
+        type: string
+    - name: track_record_title
+      label: Track record heading
+      type: string
+    - name: track_record_intro
+      label: Track record intro line
+      type: string
+    - name: track_record
+      label: Track record rows
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: years
+        label: Years
+        type: string
+      - name: role
+        label: Role
+        type: string
+      - name: organization
+        label: Organization
+        type: string
+      - name: focus
+        label: Focus
+        type: text
+    - name: side
+      label: Side column (boards, education, languages, publications)
+      type: object
+      list:
+        collapsible: true
+      fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: items
+        label: Lines (put *asterisks* around titles to show them in italics)
+        type: string
+        list: true
+    - name: about
+      label: About paragraphs
+      type: text
+      list: true
+    - name: contact_intro
+      label: Contact intro
+      type: string
+    - name: location
+      label: Location line
+      type: string
